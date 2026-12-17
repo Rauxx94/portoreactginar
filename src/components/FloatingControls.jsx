@@ -16,12 +16,14 @@ export function TopNav({ onNavigate, onOpenAdmin }) {
         <a
           href="#home"
           className="jonson-brand"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}
           onClick={(e) => {
             e.preventDefault()
             handleNav('home')
           }}
         >
-          Ginar.
+          <img src="/favicon.svg" alt="" width="24" height="24" style={{ display: 'block' }} />
+          <span>Ginar.</span>
         </a>
 
         <nav className="jonson-nav-links" aria-label="Primary links">
@@ -102,7 +104,7 @@ export function TopNav({ onNavigate, onOpenAdmin }) {
   )
 }
 
-const INITIAL_VOLUME = 0.4
+const INITIAL_VOLUME = 0.2
 
 export function FloatingMusicPlayer() {
   const [isPlaying, setIsPlaying] = useState(false)
@@ -116,31 +118,37 @@ export function FloatingMusicPlayer() {
     audio.volume = INITIAL_VOLUME
     audioRef.current = audio
 
+    const interactionEvents = ['pointerdown', 'keydown', 'touchstart', 'wheel']
+
+    const removeListeners = () => {
+      interactionEvents.forEach((evt) => window.removeEventListener(evt, startOnFirstInteraction))
+    }
+
     const startOnFirstInteraction = () => {
       if (audioRef.current?.paused) {
         audioRef.current
           .play()
-          .then(() => setIsPlaying(true))
+          .then(() => {
+            setIsPlaying(true)
+            removeListeners()
+          })
           .catch(() => {})
+      } else {
+        removeListeners()
       }
-      window.removeEventListener('click', startOnFirstInteraction)
-      window.removeEventListener('keydown', startOnFirstInteraction)
-      window.removeEventListener('touchstart', startOnFirstInteraction)
     }
 
     audio.play().then(
       () => setIsPlaying(true),
       () => {
-        window.addEventListener('click', startOnFirstInteraction)
-        window.addEventListener('keydown', startOnFirstInteraction)
-        window.addEventListener('touchstart', startOnFirstInteraction)
+        interactionEvents.forEach((evt) =>
+          window.addEventListener(evt, startOnFirstInteraction, { passive: true })
+        )
       }
     )
 
     return () => {
-      window.removeEventListener('click', startOnFirstInteraction)
-      window.removeEventListener('keydown', startOnFirstInteraction)
-      window.removeEventListener('touchstart', startOnFirstInteraction)
+      removeListeners()
       audio.pause()
       audio.src = ''
     }

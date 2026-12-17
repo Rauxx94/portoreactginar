@@ -76,10 +76,8 @@ export function TechOrbits({ techStack }) {
         pauseOnHover
         center={
           <div className="orbit-center-badge">
-            <span className="font-sans" style={{ fontSize: '18px', fontWeight: 700, letterSpacing: '-0.02em' }}>
-              Ginar.
-            </span>
-            <span className="font-mono" style={{ fontSize: '9px', color: 'var(--ink-muted)' }}>
+            <img src="/favicon.svg" alt="Ginar logo" width="28" height="28" style={{ display: 'block' }} />
+            <span className="font-mono" style={{ fontSize: '9px', color: 'var(--ink-muted)', marginTop: '2px' }}>
               STACK
             </span>
           </div>
