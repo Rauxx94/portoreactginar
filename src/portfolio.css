@@ -843,6 +843,149 @@
   box-shadow: 0 8px 16px -8px rgba(20, 20, 19, 0.2);
 }
 
+/* ================= TECH STACK ORBITS ================= */
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbitCounterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.orbit-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 24px 0;
+  overflow: hidden;
+}
+
+.orbit-root {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-center {
+  position: relative;
+  z-index: 5;
+}
+
+.orbit-center-badge {
+  width: 84px;
+  height: 84px;
+  border-radius: 9999px;
+  background-color: var(--paper);
+  border: 1.5px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 10px 24px -12px rgba(20, 20, 19, 0.25);
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  animation-name: orbitSpin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  pointer-events: none;
+}
+
+.orbit-ring-dashed {
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+
+.orbit-pause-hover:hover .orbit-ring,
+.orbit-pause-hover:hover .orbit-node-inner {
+  animation-play-state: paused;
+}
+
+.orbit-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.orbit-node-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--paper);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 6px 16px -8px rgba(20, 20, 19, 0.2);
+  animation-name: orbitCounterSpin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.orbit-node-sm .orbit-node-inner {
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+}
+
+.orbit-node-md .orbit-node-inner {
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+}
+
+.orbit-node-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.orbit-node-inner:hover {
+  border-color: var(--ink);
+  background-color: #ffffff;
+  z-index: 20;
+}
+
+.orbit-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: 4px 8px;
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.orbit-node-inner:hover .orbit-tooltip {
+  opacity: 1;
+}
+
+@media (max-width: 520px) {
+  .orbit-root {
+    transform: scale(0.76);
+    margin: -48px 0;
+  }
+}
+
 /* ================= DRAGGABLE CONTACT SHEET ================= */
 .contact-sheet {
   position: relative;

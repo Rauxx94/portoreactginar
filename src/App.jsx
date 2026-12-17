@@ -5,8 +5,9 @@ import './portfolio.css'
 import { THEME } from './data/portfolioData'
 import { usePortfolioData } from './data/usePortfolioData'
 import { SectionHeader, SectionWrapper } from './components/Layout'
-import { Marquee, ScrollProgressLine, WordReveal } from './components/MotionEffects'
+import { ScrollProgressLine, WordReveal } from './components/MotionEffects'
 import { VolunteersFadeGallery } from './components/ShowcaseWidgets'
+import { TechOrbits } from './components/TechOrbits'
 import { HorizontalProjectsShowcase } from './components/HorizontalProjectsShowcase'
 import { MinimalCursor } from './components/MinimalCursor'
 import { FloatingMusicPlayer, TopNav } from './components/FloatingControls'
@@ -195,7 +196,7 @@ function PortfolioView({ data, onOpenAdmin }) {
         <CredentialsSection education={education} certifications={certifications} />
       </SectionWrapper>
 
-      {/* ================= TECH STACK ================= */}
+      {/* ================= TECH STACK (ORBITS) ================= */}
       <SectionWrapper id="tech-stack">
         <SectionHeader
           index="03 / Core Competencies"
@@ -203,22 +204,7 @@ function PortfolioView({ data, onOpenAdmin }) {
           description="Bahasa, framework, dan perkakas yang digunakan secara rutin dalam pengembangan sistem."
         />
 
-        <div className="tech-strip">
-          <Marquee speed={40} pauseOnHover repeat={4}>
-            {techStack.map((item, idx) => (
-              <div key={`${item.name}-${idx}`} className="tech-pill">
-                <img
-                  src={item.icon}
-                  alt={item.name}
-                  style={{ width: '22px', height: '22px', objectFit: 'contain' }}
-                />
-                <span className="font-mono" style={{ fontSize: '12px', fontWeight: '500', color: THEME.colors.ink }}>
-                  {item.name}
-                </span>
-              </div>
-            ))}
-          </Marquee>
-        </div>
+        <TechOrbits techStack={techStack} />
       </SectionWrapper>
 
       {/* ================= VOLUNTEERS & ACTIVITIES ================= */}
@@ -306,6 +292,18 @@ export default function App() {
     const onHashChange = () => setIsAdmin(window.location.hash === '#/admin')
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  useEffect(() => {
+    const originalTitle = document.title
+    const handleVisibilityChange = () => {
+      document.title = document.hidden ? 'pls comeback' : originalTitle
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      document.title = originalTitle
+    }
   }, [])
 
   const openAdmin = () => {

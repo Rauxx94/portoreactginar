@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, useMotionValue, useSpring } from 'motion/react'
+import { motion, useMotionValue } from 'motion/react'
 
 export function MinimalCursor() {
   const [label, setLabel] = useState('')
@@ -10,9 +10,6 @@ export function MinimalCursor() {
 
   const cursorX = useMotionValue(-100)
   const cursorY = useMotionValue(-100)
-
-  const springX = useSpring(cursorX, { stiffness: 450, damping: 32, mass: 0.4 })
-  const springY = useSpring(cursorY, { stiffness: 450, damping: 32, mass: 0.4 })
 
   useEffect(() => {
     if (!enabled) return
@@ -43,8 +40,8 @@ export function MinimalCursor() {
       aria-hidden="true"
       className={`minimal-cursor ${label ? 'has-label' : ''}`}
       style={{
-        x: springX,
-        y: springY,
+        x: cursorX,
+        y: cursorY,
       }}
     >
       {label && <span>{label}</span>}
