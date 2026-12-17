@@ -10,6 +10,8 @@ import technoSparkImg from '../assets/foto/Ginartriadi Affandi Techno Spark.jpg'
 import damcImg from '../assets/foto/damcginar.png'
 import certAlibabaImg from '../assets/foto/Certificate_GINARTRIADI AFFANDI.jpg'
 import certOracleImg from '../assets/foto/oracle.png'
+import delunaVideo from '../assets/video/Deluna Compress.mp4'
+import nexgenVideo from '../assets/video/Showreel Nexgen.mov'
 
 export const THEME = {
   colors: {
@@ -134,9 +136,10 @@ export const SHOWCASE_PROJECTS = [
     stack: ['Flutter', 'Web', 'Trello', 'Functional Testing'],
     year: 'Feb 2025 – May 2025',
     thumbnail: comingSoonImg,
-    videoSrc: '',
+    videoSrc: delunaVideo,
     gallery: [
-      { type: 'image', src: comingSoonImg, caption: 'App Preview & Reel Coming Soon' },
+      { type: 'video', src: delunaVideo, caption: 'DeLuna App Showreel' },
+      { type: 'image', src: comingSoonImg, caption: 'App Preview' },
     ],
   },
   {
@@ -173,10 +176,10 @@ export const SHOWCASE_PROJECTS = [
     stack: ['Figma', 'Wireframing', 'Usability Testing', 'Design System'],
     year: 'Sep 2024 – Dec 2024',
     thumbnail: nexgenImg,
-    videoSrc: '',
+    videoSrc: nexgenVideo,
     gallery: [
+      { type: 'video', src: nexgenVideo, caption: 'Nexgen UI Showreel' },
       { type: 'image', src: nexgenImg, caption: 'Nexgen UI Showcase' },
-      { type: 'image', src: comingSoonImg, caption: 'Figma Prototype Reel Coming Soon' },
     ],
   },
 ]

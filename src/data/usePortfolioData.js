@@ -8,7 +8,7 @@ import {
   VOLUNTEER_GALLERY,
 } from './portfolioData'
 
-const STORAGE_KEY = 'portfolio_cms_data_v4'
+const STORAGE_KEY = 'portfolio_cms_data_v6'
 
 export const INITIAL_PORTFOLIO_DATA = {
   profile: DEFAULT_PROFILE,

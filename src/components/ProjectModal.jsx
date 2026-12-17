@@ -140,6 +140,7 @@ export function ProjectModal({ project, onClose }) {
                   loop
                   muted
                   playsInline
+                  preload="auto"
                 />
               ) : (
                 <img key={currentMedia?.src} src={currentMedia?.src} alt={currentMedia?.caption || project.title} />
