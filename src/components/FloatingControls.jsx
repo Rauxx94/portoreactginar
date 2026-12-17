@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { NAV_ITEMS } from '../data/portfolioData'
+import { AnimatePresence, motion } from 'motion/react'
+import { NAV_ITEMS, THEME } from '../data/portfolioData'
 
-export function TopNav({ onNavigate }) {
+export function TopNav({ onNavigate, onOpenAdmin }) {
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNav = (target) => {
@@ -10,49 +11,93 @@ export function TopNav({ onNavigate }) {
   }
 
   return (
-    <header className="top-nav">
-      <div className="container-editorial top-nav-inner">
+    <header className="jonson-nav" aria-label="Primary navigation">
+      <div className="container-editorial jonson-nav-inner">
         <a
           href="#home"
-          className="nav-brand"
+          className="jonson-brand"
           onClick={(e) => {
             e.preventDefault()
             handleNav('home')
           }}
         >
-          <span className="nav-dot" />
-          <span>GINARTRIADI AFFANDI</span>
+          Ginar.
         </a>
 
-        <nav className="nav-links" aria-label="Primary navigation">
+        <nav className="jonson-nav-links" aria-label="Primary links">
+          <button type="button" className="jonson-nav-link active" onClick={() => handleNav('home')}>
+            Home
+          </button>
           {NAV_ITEMS.map((item) => (
-            <button key={item.target} className="nav-link" onClick={() => handleNav(item.target)}>
+            <button
+              key={item.target}
+              type="button"
+              className="jonson-nav-link"
+              onClick={() => handleNav(item.target)}
+            >
               {item.label}
             </button>
           ))}
+          {onOpenAdmin && (
+            <button type="button" className="jonson-nav-link" onClick={onOpenAdmin}>
+              Admin
+            </button>
+          )}
         </nav>
 
-        <button
-          className="nav-mobile-toggle"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-expanded={isOpen}
-        >
-          {isOpen ? 'Close' : 'Menu'}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <button type="button" className="jonson-talk-btn" onClick={() => handleNav('contact')}>
+            <span>Let&apos;s Talk</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button
+            type="button"
+            className="jonson-mobile-btn"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? 'Close' : 'Menu'}
+          </button>
+        </div>
       </div>
 
-      <div className={`nav-mobile-drawer ${isOpen ? 'open' : ''}`}>
-        {NAV_ITEMS.map((item) => (
-          <button
-            key={item.target}
-            className="nav-link"
-            style={{ textAlign: 'left' }}
-            onClick={() => handleNav(item.target)}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.nav
+            className="jonson-mobile-drawer"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: THEME.transitions.smooth }}
           >
-            {item.label}
-          </button>
-        ))}
-      </div>
+            <button type="button" className="jonson-nav-link" onClick={() => handleNav('home')}>
+              Home
+            </button>
+            {NAV_ITEMS.map((item) => (
+              <button
+                key={item.target}
+                type="button"
+                className="jonson-nav-link"
+                onClick={() => handleNav(item.target)}
+              >
+                {item.label}
+              </button>
+            ))}
+            {onOpenAdmin && (
+              <button
+                type="button"
+                className="jonson-nav-link"
+                onClick={() => {
+                  setIsOpen(false)
+                  onOpenAdmin()
+                }}
+              >
+                Admin ⚙
+              </button>
+            )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   )
 }
@@ -132,11 +177,7 @@ export function FloatingMusicPlayer() {
 
   return (
     <aside className="audio-pill" aria-label="Background audio controller">
-      <button
-        onClick={togglePlay}
-        className="audio-btn"
-        title={isPlaying ? 'Pause' : 'Play'}
-      >
+      <button onClick={togglePlay} className="audio-btn" title={isPlaying ? 'Pause' : 'Play'}>
         {isPlaying ? 'II' : '▶'}
       </button>
 
@@ -161,7 +202,7 @@ export function FloatingMusicPlayer() {
           step="0.05"
           value={isMuted ? 0 : volume}
           onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
-          style={{ width: '48px', height: '2px', accentColor: '#dff94d', cursor: 'pointer' }}
+          style={{ width: '48px', height: '2px', accentColor: '#f7f5f0', cursor: 'pointer' }}
           title="Volume"
         />
       </div>

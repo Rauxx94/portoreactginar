@@ -70,33 +70,33 @@ export function Keyboard3D() {
     container.innerHTML = ''
     container.appendChild(renderer.domElement)
 
-    const ambient = new THREE.AmbientLight(0xedeafd, 1.55)
+    const ambient = new THREE.AmbientLight(0xf7f5f0, 1.55)
     scene.add(ambient)
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35)
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.3)
     keyLight.position.set(4, 8, 5)
     scene.add(keyLight)
 
-    const accentLight = new THREE.DirectionalLight(0x674df9, 0.55)
+    const accentLight = new THREE.DirectionalLight(0x858178, 0.4)
     accentLight.position.set(-4, 4, -3)
     scene.add(accentLight)
 
-    // Keyboard root positioned subtly in the Hero background
+    // Keyboard root positioned cleanly in lower-left Hero background so text stays super legible
     const kbGroup = new THREE.Group()
-    kbGroup.rotation.set(0.28, -0.26, 0.06)
-    kbGroup.position.set(-0.3, -0.35, 0)
+    kbGroup.rotation.set(0.32, -0.22, 0.04)
+    kbGroup.position.set(-0.6, -0.75, 0)
     scene.add(kbGroup)
 
-    // Matte Lavender-Tint Chassis
+    // Warm Stone Matte Chassis
     const caseGeo = new THREE.BoxGeometry(6.75, 0.28, 2.55)
     const caseMat = new THREE.MeshStandardMaterial({
-      color: 0xded7fa,
-      roughness: 0.6,
-      metalness: 0.15,
+      color: 0xeeebe3,
+      roughness: 0.7,
+      metalness: 0.1,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.7,
     })
-    const edgeMat = new THREE.LineBasicMaterial({ color: 0x141126, transparent: true, opacity: 0.24 })
+    const edgeMat = new THREE.LineBasicMaterial({ color: 0x141413, transparent: true, opacity: 0.2 })
     const kbCase = new THREE.Mesh(caseGeo, caseMat)
     kbCase.position.y = -0.12
     kbCase.add(new THREE.LineSegments(new THREE.EdgesGeometry(caseGeo), edgeMat))
@@ -105,20 +105,20 @@ export function Keyboard3D() {
     // Inner recessed plate
     const plateGeo = new THREE.BoxGeometry(6.45, 0.04, 2.28)
     const plateMat = new THREE.MeshStandardMaterial({
-      color: 0x141126,
+      color: 0x141413,
       roughness: 0.7,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.18,
     })
     const plate = new THREE.Mesh(plateGeo, plateMat)
     plate.position.y = 0.02
     kbGroup.add(plate)
 
-    // Build keycaps
-    const baseKeyColor = new THREE.Color(0xf7f6fe)
-    const activeKeyColor = new THREE.Color(0xdff94d)
-    const modKeyColor = new THREE.Color(0xcfc6f7)
-    const accentKeyColor = new THREE.Color(0x674df9)
+    // Build keycaps (Warm Monochrome Minimalism)
+    const baseKeyColor = new THREE.Color(0xfcfbf8)
+    const activeKeyColor = new THREE.Color(0x141413)
+    const modKeyColor = new THREE.Color(0xe5e0d5)
+    const accentKeyColor = new THREE.Color(0x2c2b28)
 
     const baseKeyMat = new THREE.MeshStandardMaterial({
       color: baseKeyColor,
@@ -234,7 +234,7 @@ export function Keyboard3D() {
       // Gentle float & mouse parallax
       kbGroup.rotation.y += (-0.26 + pointer.x * 0.35 - kbGroup.rotation.y) * 0.05
       kbGroup.rotation.x += (0.28 + pointer.y * 0.25 - kbGroup.rotation.x) * 0.05
-      kbGroup.position.y = -0.35 + Math.sin(now * 0.0012) * 0.05
+      kbGroup.position.y = -0.75 + Math.sin(now * 0.0012) * 0.04
 
       renderer.render(scene, camera)
       animId = requestAnimationFrame(animate)

@@ -2,6 +2,39 @@ import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { THEME } from '../data/portfolioData'
 
+export function VolunteersFadeGallery({ gallery }) {
+  return (
+    <div className="volunteers-grid">
+      {gallery.map((item, idx) => (
+        <motion.article
+          key={item.id || idx}
+          className="volunteer-card"
+          initial={{ opacity: 0, y: 36, scale: 0.92 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{
+            duration: 0.55,
+            delay: idx * 0.12,
+            ease: THEME.transitions.smooth,
+          }}
+        >
+          <div className="volunteer-media">
+            <img src={item.thumb_src} alt={item.title} />
+          </div>
+          <div className="volunteer-body">
+            <div className="volunteer-meta font-mono">
+              <span>{item.role}</span>
+              <span>{item.year}</span>
+            </div>
+            <h3 className="volunteer-title">{item.title}</h3>
+            <p className="volunteer-org">{item.org}</p>
+          </div>
+        </motion.article>
+      ))}
+    </div>
+  )
+}
+
 export function VideoShowcaseCard({ project, index, onSelect }) {
   return (
     <motion.article
@@ -104,6 +137,7 @@ export function InfiniteDraggableGrid({ gallery }) {
   return (
     <div
       className="contact-sheet"
+      data-cursor="DRAG"
       onMouseDown={handleStart}
       onMouseMove={handleMove}
       onMouseUp={handleEnd}
@@ -117,7 +151,7 @@ export function InfiniteDraggableGrid({ gallery }) {
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'radial-gradient(rgba(20, 17, 38, 0.18) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(rgba(20, 20, 19, 0.16) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
           backgroundPosition: `${offset.x}px ${offset.y}px`,
           pointerEvents: 'none',

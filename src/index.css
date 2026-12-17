@@ -13,8 +13,8 @@ html {
 body {
   width: 100%;
   min-height: 100vh;
-  background-color: #edeafd;
-  color: #141126;
+  background-color: #f7f5f0;
+  color: #141413;
   font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -23,20 +23,20 @@ body {
 #root {
   width: 100%;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
-  background-color: #674df9;
-  color: #dff94d;
+  background-color: #141413;
+  color: #f7f5f0;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #ded7fa;
+  background: #eeebe3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #674df9;
+  background: #141413;
 }

@@ -13,15 +13,15 @@ import certOracleImg from '../assets/foto/oracle.png'
 
 export const THEME = {
   colors: {
-    paper: '#edeafd',
-    surface: '#ded7fa',
-    ink: '#141126',
-    inkSecondary: '#3b355c',
-    inkMuted: '#6a638f',
-    accent: '#674df9',
-    accentLight: '#dff94d',
-    border: 'rgba(20, 17, 38, 0.14)',
-    borderStrong: 'rgba(20, 17, 38, 0.28)',
+    paper: '#f7f5f0',
+    surface: '#eeebe3',
+    ink: '#141413',
+    inkSecondary: '#4a4843',
+    inkMuted: '#858178',
+    accent: '#141413',
+    accentLight: '#f7f5f0',
+    border: 'rgba(20, 20, 19, 0.12)',
+    borderStrong: 'rgba(20, 20, 19, 0.28)',
   },
   transitions: {
     smooth: [0.16, 1, 0.3, 1],

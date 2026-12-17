@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { motion, useScroll, useSpring } from 'motion/react'
+import { motion, useScroll, useSpring, useVelocity } from 'motion/react'
 import { THEME } from '../data/portfolioData'
 
 export function ScrollProgressLine() {
@@ -53,13 +53,16 @@ export function Marquee({
   const blockRef = useRef(null)
   const animX = useRef(0)
   const isPaused = useRef(false)
+  const { scrollY } = useScroll()
+  const scrollVelocity = useVelocity(scrollY)
 
   useAnimationFrame((_, delta) => {
     if (!contentRef.current || !blockRef.current) return
     if (pauseOnHover && isPaused.current) return
 
     const loopDistance = blockRef.current.offsetWidth + 16
-    const dx = (speed * delta) / 1000
+    const velocityBoost = Math.min(Math.abs(scrollVelocity.get()) * 0.08, 120)
+    const dx = ((speed + velocityBoost) * delta) / 1000
     animX.current += reverse ? dx : -dx
 
     if (Math.abs(animX.current) >= loopDistance) {
