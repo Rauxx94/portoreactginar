@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { NAV_ITEMS, THEME } from '../data/portfolioData'
 
-export function TopNav({ onNavigate, onOpenAdmin }) {
+export function TopNav({ onNavigate }) {
   const [isOpen, setIsOpen] = useState(false)
 
   const handleNav = (target) => {
@@ -40,11 +40,6 @@ export function TopNav({ onNavigate, onOpenAdmin }) {
               {item.label}
             </button>
           ))}
-          {onOpenAdmin && (
-            <button type="button" className="jonson-nav-link" onClick={onOpenAdmin}>
-              Admin
-            </button>
-          )}
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -85,18 +80,6 @@ export function TopNav({ onNavigate, onOpenAdmin }) {
                 {item.label}
               </button>
             ))}
-            {onOpenAdmin && (
-              <button
-                type="button"
-                className="jonson-nav-link"
-                onClick={() => {
-                  setIsOpen(false)
-                  onOpenAdmin()
-                }}
-              >
-                Admin ⚙
-              </button>
-            )}
           </motion.nav>
         )}
       </AnimatePresence>

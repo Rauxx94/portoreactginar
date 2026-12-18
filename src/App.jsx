@@ -2,8 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import Lenis from 'lenis'
 import './portfolio.css'
-import { THEME } from './data/portfolioData'
-import { usePortfolioData } from './data/usePortfolioData'
+import {
+  CERTIFICATIONS,
+  DEFAULT_EDUCATION,
+  DEFAULT_PROFILE,
+  SHOWCASE_PROJECTS,
+  TECH_STACK,
+  THEME,
+  VOLUNTEER_GALLERY,
+} from './data/portfolioData'
 import { SectionHeader, SectionWrapper } from './components/Layout'
 import { ScrollProgressLine, WordReveal } from './components/MotionEffects'
 import { VolunteersFadeGallery } from './components/ShowcaseWidgets'
@@ -13,15 +20,26 @@ import { MinimalCursor } from './components/MinimalCursor'
 import { FloatingMusicPlayer, TopNav } from './components/FloatingControls'
 import { Preloader } from './components/Preloader'
 import { Keyboard3D } from './components/Keyboard3D'
-import { AdminPage } from './components/AdminPage'
 import { ProjectModal } from './components/ProjectModal'
 import { CredentialsSection } from './components/CredentialsSection'
 
-function PortfolioView({ data, onOpenAdmin }) {
+export default function App() {
   const [selectedProject, setSelectedProject] = useState(null)
   const [introDone, setIntroDone] = useState(false)
   const heroRef = useRef(null)
   const lenisRef = useRef(null)
+
+  useEffect(() => {
+    const originalTitle = document.title
+    const handleVisibilityChange = () => {
+      document.title = document.hidden ? 'pls comeback' : originalTitle
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      document.title = originalTitle
+    }
+  }, [])
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -67,14 +85,19 @@ function PortfolioView({ data, onOpenAdmin }) {
     }
   }
 
-  const { profile, education, projects, techStack, volunteers, certifications } = data
+  const profile = DEFAULT_PROFILE
+  const education = DEFAULT_EDUCATION
+  const projects = SHOWCASE_PROJECTS
+  const techStack = TECH_STACK
+  const volunteers = VOLUNTEER_GALLERY
+  const certifications = CERTIFICATIONS
 
   return (
     <div className="app-root has-custom-cursor">
       <MinimalCursor />
       <Preloader onComplete={() => setIntroDone(true)} />
       <ScrollProgressLine />
-      <TopNav onNavigate={scrollToSection} onOpenAdmin={onOpenAdmin} />
+      <TopNav onNavigate={scrollToSection} />
       <FloatingMusicPlayer />
 
       {/* ================= HERO (JONSON-INSPIRED MINIMALIST OPENING) ================= */}
@@ -255,16 +278,6 @@ function PortfolioView({ data, onOpenAdmin }) {
               <a href={profile.emailUrl} className="footer-link">
                 Email Direct ↗
               </a>
-              <a
-                href="#/admin"
-                className="footer-link"
-                onClick={(e) => {
-                  e.preventDefault()
-                  onOpenAdmin()
-                }}
-              >
-                Admin ⚙
-              </a>
             </div>
           </div>
 
@@ -282,52 +295,4 @@ function PortfolioView({ data, onOpenAdmin }) {
       />
     </div>
   )
-}
-
-export default function App() {
-  const { data, setData, resetToDefault } = usePortfolioData()
-  const [isAdmin, setIsAdmin] = useState(() => window.location.hash === '#/admin')
-
-  useEffect(() => {
-    const onHashChange = () => setIsAdmin(window.location.hash === '#/admin')
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
-  }, [])
-
-  useEffect(() => {
-    const originalTitle = document.title
-    const handleVisibilityChange = () => {
-      document.title = document.hidden ? 'pls comeback' : originalTitle
-    }
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-    return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
-      document.title = originalTitle
-    }
-  }, [])
-
-  const openAdmin = () => {
-    window.location.hash = '#/admin'
-    setIsAdmin(true)
-    window.scrollTo(0, 0)
-  }
-
-  const closeAdmin = () => {
-    window.location.hash = ''
-    setIsAdmin(false)
-    window.scrollTo(0, 0)
-  }
-
-  if (isAdmin) {
-    return (
-      <AdminPage
-        data={data}
-        setData={setData}
-        onReset={resetToDefault}
-        onBack={closeAdmin}
-      />
-    )
-  }
-
-  return <PortfolioView data={data} onOpenAdmin={openAdmin} />
 }
